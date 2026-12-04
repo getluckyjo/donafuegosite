@@ -21,7 +21,8 @@ this be any other drink, would Sunny screenshot it, does it look like a friend m
 
 - Brand site, no cart. Cans: every can page, the range, the cooler box and `/find-us`
   link straight to that can's Checkers Sixty60 product page (4-pack, single, 24-pack).
-  Bottles: link out to the existing Shopify product pages.
+  Bottles: link out to the existing Shopify product pages. Superseded 4 Dec 2026: the
+  shop moves into this site, with buy-from-us and Sixty60 side by side (`docs/SHOP.md`).
 - New domain donafuego.co.za. fuegotequila.co.za keeps running Shopify until redirected;
   plan is to keep the shop on shop.fuegotequila.co.za.
 - Stack: static HTML/CSS/JS on Vercel, same conventions as the other two repositories.
@@ -194,8 +195,8 @@ Each has a placeholder in the build, so nothing blocks review of the draft.
 9. **Company and legal.** Registered entity and number for the footer; attorney review of
    `legal/terms` and `legal/privacy`; information officer's name; confirm the ARA
    responsible-drinking wording.
-10. **Shop and redirects.** Shopify moves to shop.donafuego.co.za and fuegotequila.co.za
-    becomes a redirect. `docs/SHOP.md` has the plan, the redirect map and the asks. The
+10. **Shop and redirects.** Shopify moves into this site (cart here, checkout on
+    checkout.donafuego.co.za) and fuegotequila.co.za becomes a redirect. `docs/SHOP.md` has the plan, the redirect map and the asks. The
     site itself serves from the `donafuegosite` Vercel project on donafuego.co.za.
 11. **Checkers and Sixty60 marks.** The LiquorShop and Sixty60 logos are on the
     "Available nationwide" band (`site/_partials/retail.html`: home and `/cans`). Confirm

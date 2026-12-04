@@ -1,127 +1,145 @@
-# Moving the Shopify shop onto donafuego.co.za
+# The shop inside donafuego.co.za
 
-Plan, 4 December 2026. Goal: one brand on one domain. The bottle shop keeps running on
-Shopify (products, payments, orders, delivery, customer emails), but customers only ever
-see donafuego.co.za. fuegotequila.co.za stops being a website and becomes a redirect.
+Plan, 4 December 2026 (Johannes). Shopify moves into the brand site. Every can and
+bottle on donafuego.co.za can be bought two ways: from us, with a cart on this site, or
+on Checkers Sixty60. fuegotequila.co.za stops being a website and becomes a redirect.
+This replaces the 14 Oct decision "brand site, no cart".
 
 ## What is there today
 
 Checked live on 4 Dec 2026:
 
 - fuegotequila.co.za is a Shopify Dawn store; www redirects to the bare domain.
-- 7 products: `fuego-blanco` (R459), `fuego-jalapeno` (R469), `fuego-reposade` (R469),
-  and the four cans: `margarita`, `paloma`, `spicy-margarita` (R200 each),
-  `n-a-margarita` (R160). All in stock.
+- 7 products, one variant each: `fuego-blanco` R459, `fuego-jalapeno` R469,
+  `fuego-reposade` R469, `margarita`, `paloma`, `spicy-margarita` R200 each,
+  `n-a-margarita` R160. All in stock.
 - Pages: `/pages/contact`. Collections: `/collections/all`, `frontpage`, `our-tequila`.
-  Blog: `/blogs/news`. Plus Shopify's own `/cart`, `/account`, `/policies/*`, `/search`.
-- donafuego.co.za links to it in four places: the three Buy buttons on `/tequila`
-  (`site/tequila.html`), the `/shop` redirect in `vercel.json`, and the `shop_click`
-  event in `site/assets/js/main.js`.
+  Blog: `/blogs/news`. Plus Shopify's `/cart`, `/account`, `/policies/*`.
+- This site sends cans to Sixty60 through `tools/shop.json` and `tools/apply-shop.py`,
+  and bottles to Shopify through three hard links in `site/tequila.html`.
 
-Two mismatches to settle with Danielle before anything moves:
-- Blanco is R459 on Shopify and R469 on `/tequila`.
-- The cans are on sale on Shopify, but the site sends every can to Checkers Sixty60.
+Mismatches to settle before anything goes live:
+- **Blanco** is R459 on Shopify, R469 on `/tequila`.
+- **Can prices.** Checkers sells the 4-pack at R169.99 and a single at R49.99. Shopify
+  sells each can product at R200 (what is in it: a 4-pack, a 6-pack?). Side by side on
+  one page, our own price will be compared with Checkers' on every visit.
+- **Selling cans direct next to Checkers** may touch the Checkers trading terms.
+  Danielle checks with the buyer first.
 
 ## The shape
 
 ```
-donafuego.co.za           Vercel, this repo. Brand site. Every Buy button goes to the shop.
-shop.donafuego.co.za      Shopify, primary domain. Product, cart, checkout, account.
-fuegotequila.co.za        Vercel, this project. 301s only, path by path. No pages.
+donafuego.co.za            Vercel, this repo. Products, prices, cart drawer, both buy options.
+checkout.donafuego.co.za   Shopify checkout, payment, order status, customer account.
+fuegotequila.co.za         Vercel, this project. 301s only, path by path.
 ```
 
-Why a subdomain and not Shopify on donafuego.co.za itself: Shopify needs to own the
-whole host it serves. A subdomain keeps the brand site on Vercel and puts checkout,
-receipts and order emails under the Doña Fuego name. This is the standard setup.
+Shopify becomes headless: it holds products, stock, prices, payments, orders and
+delivery; the shopping happens on this site through the Shopify Storefront API.
+Checkout cannot run on Vercel. Shopify hosts it, on our subdomain, in our colours, so
+the customer stays on donafuego.co.za from the can page to the receipt. The Shopify
+theme storefront is switched off by redirect, so no second shop exists to drift.
 
-Why not a cart built into this site (Storefront API): it is a real build (cart state,
-stock, variants, checkout hand-off) for three bottles. Cart permalinks
-(`shop.donafuego.co.za/cart/<variant-id>:1`) give one-click "Buy" straight into
-checkout with no code. Revisit only if bottle sales justify it.
+How a sale works:
+1. Can page shows two options per pack: **Buy from us** (price from Shopify, Add to cart)
+   and **Order on Sixty60** (as today).
+2. Add to cart opens a cart drawer on the site. Cart lives in Shopify; its id is kept in
+   `localStorage` so it survives page changes.
+3. Checkout sends the customer to `checkout.donafuego.co.za` (Shopify), pays with
+   whatever gateway the store uses today, lands on Shopify's order status page with a
+   link back home.
+
+No backend, no build step. The Storefront API's public token is made for browser use.
 
 ## Steps
 
 ### 0. Access and decisions (Danielle)
-See the WhatsApp. Nothing below starts without Shopify staff access and the domain login.
+See the WhatsApp. Nothing starts without Shopify staff access and the domain login.
 
 ### 1. Audit the Shopify store (1 hour, with access)
-- Sales channels and apps installed (Facebook & Instagram, Google, PayFast/Yoco,
-  delivery apps). Anything tied to the domain needs re-verifying after step 2.
-- Payment provider, shipping zones, age check at checkout.
-- Order notification sender address and store name (shows on checkout and receipts).
-- Export the URL redirects already set up in Shopify (Online Store, Navigation, URL redirects).
-- Where fuegotequila.co.za DNS lives, and whether any email runs on that domain (MX).
+- Sales channels and apps (Facebook & Instagram, Google, payment, delivery).
+- Payment gateway, delivery zones and rates, age check at checkout.
+- Store name and sender email (show on checkout and receipts).
+- Where fuegotequila.co.za DNS lives; any email on that domain (MX).
+- Variant ids and stock for all 7 products. Pack sizes for the cans.
 
-### 2. Put Shopify on shop.donafuego.co.za (30 min, DNS at GoDaddy)
-- GoDaddy, DNS for donafuego.co.za: CNAME `shop` to `shops.myshopify.com`.
-- Shopify, Settings, Domains: connect `shop.donafuego.co.za`, wait for the SSL, set it
-  as **primary**. Shopify then redirects the old domain to it on its own, so nothing
-  breaks while steps 3 and 4 happen.
-- Store name to "Doña Fuego" (if Danielle agrees), sender email to an address on a
-  domain we can authenticate.
-- Fix the `fuego-reposade` handle to `fuego-reposado`; Shopify adds its own redirect.
-- Re-verify the domain for Meta and Google channels if installed.
-- Place one real order end to end and refund it.
+### 2. Set Shopify up headless (1 to 2 hours)
+- Install the **Headless** sales channel (free on every plan), create a storefront,
+  copy the public Storefront API token. Publish all products to it.
+- GoDaddy, DNS for donafuego.co.za: CNAME `checkout` to `shops.myshopify.com`.
+  Shopify, Settings, Domains: connect `checkout.donafuego.co.za`, set it as primary.
+- Checkout branding (Settings, Checkout): logo, colours, fonts from
+  `site/assets/css/tokens.css`. Age confirmation line and 18+ delivery note on checkout.
+- Store name "Doña Fuego"; sender email on a domain we can authenticate.
+- Rename handle `fuego-reposade` to `fuego-reposado`.
+- Theme: one snippet in `theme.liquid` that sends every storefront page to its match on
+  donafuego.co.za (product to `/cans/<slug>` or `/tequila#<slug>`, everything else home).
+  Checkout and account pages are not theme pages and keep working.
+- Fill in product titles, descriptions and specs to match the site, for receipts and for
+  the Meta and Google catalogues.
 
-### 3. Make the shop look like the site (half a day)
-Dawn theme, no new theme bought:
-- Logo, colours and fonts from `site/assets/css/tokens.css`.
-- Header nav points home to donafuego.co.za (Cans, Serves, Bottles, Find us).
-- Footer: age line and responsible-drinking line exactly as the site has them.
-- Home page of the shop (`/`) redirects to donafuego.co.za/tequila, so the only shop
-  pages anyone sees are product, cart and checkout.
-- Age gate on the shop (Shopify app or theme snippet), same 18+ question as the site.
-- Product pages: fix copy and specs to match `/tequila` once Danielle confirms ABV.
+### 3. Build the shop into this repo (2 to 3 days)
+- `tools/shop.json`: each can and bottle gets a `direct` entry (variant id, pack,
+  fallback price) beside the Sixty60 entries. `tools/apply-shop.py` writes both options
+  into the buy blocks. Prices in the HTML are the fallback; the script refreshes them live
+  from Shopify on page load, so Shopify is the one source of truth.
+- `site/_partials/cart.html`: cart drawer (lines, quantity, remove, subtotal, delivery
+  note, Checkout button). Cart button with count in `header.html`, next to Order on Sixty60.
+- `site/assets/js/shop.js`: Storefront API calls (`cartCreate`, `cartLinesAdd`,
+  `cartLinesUpdate`, product prices and stock). Sold out shows "Sold out here, try
+  Sixty60". If Shopify does not answer, buttons fall back to the Sixty60 option.
+- Pages: every can page, `/cans`, the cooler box on home, `/tequila` (bottles: Buy from
+  us only, plus the Checkers, Pick n Pay and Spar stores), `/find-us`.
+- Copy in brand voice for the two options. Working draft: "From us. Delivered by courier,
+  2 to 4 working days." / "Sixty60. In about an hour, where Checkers delivers."
+  Delivery times `tbc` until Danielle confirms.
+- Compliance: the age gate already blocks the whole site; checkout repeats 18+; footer
+  line stays. Nothing ships to a non-adult, per the courier's ID check.
+- Analytics: `add_to_cart`, `view_cart`, `begin_checkout` through `track()`; purchases
+  from Shopify's Google & YouTube app into the same GA4 property, with
+  `checkout.donafuego.co.za` in the cross-domain list. Update `docs/ANALYTICS.md` and
+  `legal/privacy` (cart id in `localStorage`, Shopify as processor for orders).
+- `legal/terms`: sale terms (delivery, returns, 18+), checked by the attorney with the
+  rest. Shopify's refund and shipping policies link to it.
+- `CLAUDE.md` and `docs/SITE.md`: shop rules (prices from Shopify only, two options on
+  every buy block, `?v=` bumps). `tools/check-pages.js`: fail a buy block that has only
+  one option, and allow `checkout.donafuego.co.za`.
+- Preview on Vercel, place real orders for one can and one bottle, refund both.
 
-### 4. Repoint this repo (1 hour, one commit)
-- `site/tequila.html`: Buy buttons to `https://shop.donafuego.co.za/cart/<variant-id>:1`
-  (straight to checkout) or `/products/<handle>` (product page first). Recommend
-  product page while the shop page is being tidied, permalinks after.
-- `vercel.json`: `/shop` to `https://shop.donafuego.co.za/collections/all`.
-- `site/assets/js/main.js`: `shop_click` on host `shop.donafuego.co.za`; bump `?v=` in
-  `footer.html`, sync partials.
-- GA4: add `shop.donafuego.co.za` to the data stream's cross-domain list, and connect
-  the Shopify Google & YouTube app to the same Measurement ID so purchases land in one
-  property. Update `docs/ANALYTICS.md` and the privacy page.
-- `CLAUDE.md`, `docs/SITE.md`: the shop lives on shop.donafuego.co.za.
-- `node tools/check-pages.js`.
-
-### 5. Retire fuegotequila.co.za (1 hour, then watch for 2 weeks)
+### 4. Retire fuegotequila.co.za (1 hour, then watch for 2 weeks)
 - Add `fuegotequila.co.za` and `www.fuegotequila.co.za` to the `donafuegosite` Vercel
-  project. Point DNS at Vercel (A `76.76.21.21`, CNAME www to `cname.vercel-dns.com`).
-  Keep any MX records exactly as they are.
-- Remove the domain from Shopify, Settings, Domains.
+  project; point DNS at Vercel. Keep any MX records exactly as they are. Remove the
+  domain from Shopify.
 - Host-matched 301s in `vercel.json` (`"has": [{"type": "host", "value": "fuegotequila.co.za"}]`):
 
   | Old path | Goes to |
   |---|---|
-  | `/products/fuego-blanco`, `fuego-jalapeno` | `shop.donafuego.co.za/products/<same>` |
-  | `/products/fuego-reposade` | `shop.donafuego.co.za/products/fuego-reposado` |
-  | `/products/margarita`, `paloma`, `spicy-margarita`, `n-a-margarita` | `donafuego.co.za/cans/<slug>` (`n-a-margarita` to `non-alc-margarita`), or the shop if cans stay on sale there |
-  | `/collections/*` | `donafuego.co.za/tequila` |
-  | `/cart`, `/account*`, `/checkouts/*`, `/orders/*` | `shop.donafuego.co.za/<same>` |
-  | `/pages/contact` | `donafuego.co.za/contact` |
-  | `/policies/privacy-policy`, `terms-of-service` | `donafuego.co.za/legal/privacy`, `/legal/terms` |
-  | `/policies/refund-policy`, `shipping-policy` | `shop.donafuego.co.za/policies/<same>` |
-  | `/blogs/*`, everything else | `donafuego.co.za/` |
+  | `/products/fuego-blanco`, `fuego-jalapeno`, `fuego-reposade` | `/tequila` |
+  | `/products/margarita`, `paloma`, `spicy-margarita` | `/cans/<same>` |
+  | `/products/n-a-margarita` | `/cans/non-alc-margarita` |
+  | `/collections/our-tequila` | `/tequila` |
+  | `/collections/*` | `/cans` |
+  | `/cart` | `/` (cart drawer) |
+  | `/account*`, `/orders/*`, `/checkouts/*` | `checkout.donafuego.co.za/<same>` |
+  | `/pages/contact` | `/contact` |
+  | `/policies/privacy-policy`, `terms-of-service`, `refund-policy`, `shipping-policy` | `/legal/privacy`, `/legal/terms` |
+  | `/blogs/*`, everything else | `/` |
 
-- Search Console: add fuegotequila.co.za as a domain property, run Change of Address
-  to donafuego.co.za, watch the redirects index over the next two weeks.
-- QR codes and print pointing at fuegotequila.co.za keep working through the redirects.
-  Keep the domain registered for at least two more years.
+- Search Console: add fuegotequila.co.za, run Change of Address to donafuego.co.za.
+- QR codes and print keep working through the redirects. Keep the domain registered.
 
 ## Order of play
 
-1, 2 and 4 can happen in one sitting once access is in; the shop is never down because
-Shopify redirects the old domain the moment the new one is primary. 3 can follow over a
-few days. 5 goes last, once checkout has run clean on the new domain for a week.
+1 and 2 in one sitting once access is in; the old shop keeps selling the whole time.
+3 is built on a preview and goes live in one deploy. 4 follows after a week of clean
+orders on the new checkout.
 
 ## Risks
 
-- **Email on fuegotequila.co.za.** Moving DNS without copying MX kills it. Check first.
+- **Checkers relationship.** Our price next to theirs, on our site. Agree the policy first.
+- **Email on fuegotequila.co.za.** Moving DNS without copying MX kills it.
 - **Domain bought through Shopify.** Then DNS is edited in Shopify, and the domain must
-  stay or be transferred out before it is removed there. Transfer takes up to 5 days.
-- **Meta/Instagram shop tags** point at product URLs; re-verify the domain and re-sync
-  the catalogue after step 2.
-- **Price and range drift** between `/tequila` and Shopify. One source of truth: Shopify
-  for prices, this repo shows the same number.
+  be transferred out before it is removed there. Up to 5 days.
+- **Liquor licence.** Online sales ship from the licensed premises named on the licence;
+  Danielle confirms that the current Shopify fulfilment already does this.
+- **Meta/Instagram shop tags** point at old product URLs; re-sync the catalogue.
