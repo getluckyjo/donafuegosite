@@ -190,8 +190,11 @@ Each has a placeholder in the build, so nothing blocks review of the draft.
 6. **Bottle specs.** ABV, size and tasting notes for Blanco, Jalapeño and Reposado (all
    three are R469). Fix the "reposade" product URL in Shopify and add a redirect.
 7. **Contact details.** Email is sales@dona.co.za on every contact card and behind the
-   form. The site gives Cape Town, South Africa and no street address. Still wanted: a
-   phone number, if one should be public.
+   form. The terms page (and the Shopify policies, `docs/SHOPIFY-POLICIES.md`) give the
+   street address from Shopify's store settings, 5 Jig Road, Montague Gardens, Cape Town
+   7441, marked `tbc` until Danielle confirms it can be public. Also to confirm: the
+   company name (the site says Doña Distillery (Pty) Ltd, Shopify says "D distillery PTY
+   Ltd"), the registration number, and a phone number, if one should be public.
 8. **Social.** Keep @drink_fuego_tequila or move to a Doña Fuego handle. TikTok yes or no.
 9. **Company and legal.** Registered entity and number for the footer; attorney review of
    `legal/terms` and `legal/privacy`; information officer's name; confirm the ARA

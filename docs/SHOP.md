@@ -158,9 +158,10 @@ See the WhatsApp. Nothing starts without Shopify staff access and the domain log
   are; add both hosts to the `donafuegosite` Vercel project. If Shopify will not
   release `@` and `www` while the domain is connected, transfer the domain out
   first (up to 5 days; the risk below).
-- Open: Shopify, Settings, Policies is empty, so checkout shows no refund, privacy
-  or terms links. Fill them in from `/legal/terms` and `/legal/privacy` once the
-  attorney has signed those off.
+- Policies: the text for Shopify, Settings, Policies is in `docs/SHOPIFY-POLICIES.md`
+  (refund, shipping, terms, privacy, contact), short versions of `/legal/terms`, which
+  now covers ordering, delivery and returns. Pasted by hand: the connector has no
+  `write_legal_policies` scope.
 - Add `fuegotequila.co.za` and `www.fuegotequila.co.za` to the `donafuegosite` Vercel
   project; point DNS at Vercel. Keep any MX records exactly as they are. Remove the
   domain from Shopify.
