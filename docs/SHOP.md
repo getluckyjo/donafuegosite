@@ -44,8 +44,9 @@ Checked live on 4 Dec 2026:
 Mismatches found then, all settled on 4 Dec: Blanco R459 (now R469), cans R200 (now
 R169.99, a 4-pack of 250ml), selling direct next to Checkers (agreed).
 
-Also found in Shopify, still open: an International delivery zone (R380 to 30+
-countries) and bottles set to keep selling at zero stock. Both are for Danielle.
+Also found in Shopify and settled on 4 Dec (Johannes): the International delivery zone
+(R380 to 30+ countries) is deleted, so Shopify delivers in South Africa only. Bottles keep
+selling at zero stock on purpose (stock on hand); cans stop at zero.
 
 ## The shape
 
