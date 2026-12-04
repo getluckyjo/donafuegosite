@@ -194,8 +194,9 @@ Each has a placeholder in the build, so nothing blocks review of the draft.
 9. **Company and legal.** Registered entity and number for the footer; attorney review of
    `legal/terms` and `legal/privacy`; information officer's name; confirm the ARA
    responsible-drinking wording.
-10. **Redirects.** Plan the fuegotequila.co.za redirect and the shop subdomain. The site
-    itself serves from the `donafuegosite` Vercel project on donafuego.co.za.
+10. **Shop and redirects.** Shopify moves to shop.donafuego.co.za and fuegotequila.co.za
+    becomes a redirect. `docs/SHOP.md` has the plan, the redirect map and the asks. The
+    site itself serves from the `donafuegosite` Vercel project on donafuego.co.za.
 11. **Checkers and Sixty60 marks.** The LiquorShop and Sixty60 logos are on the
     "Available nationwide" band (`site/_partials/retail.html`: home and `/cans`). Confirm
     with the Checkers buyer that brand use is fine under the trading terms. Check the links
