@@ -34,6 +34,13 @@ any site, CORS `*`), so the Headless channel is not needed for this. The cart id
 dropped. If the API fails, the link falls back to the buy-now link. Checkout runs on
 `checkout.donafuego.co.za`, Shopify's primary domain since 4 Dec 2026 (step 2).
 
+**Product titles and descriptions, 4 Dec 2026.** Titles are the site's names (Margarita,
+Spicy Margarita, Paloma, Non-Alc Margarita, Fuego Blanco, Fuego Jalapeño, Fuego
+Reposado). Descriptions are the site's copy: the can pages' strapline, paragraph, spec
+list and "How to drink it", and the bottle paragraphs from `/tequila`. Bottle strengths
+stay off until Danielle confirms them. Change the site first, then the product. Handles
+are unchanged (`fuego-reposade` is still to be renamed, with a redirect).
+
 **Product images, 4 Dec 2026.** Each Shopify product has one image: the site's
 packshot (`site/assets/products/<slug>-1280.webp`) centred on a white 1500 × 1500
 square, saved as `dona-fuego-<slug>.jpg`, with alt text naming the product and pack.
