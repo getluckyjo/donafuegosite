@@ -11,7 +11,7 @@
 <link rel="preload" href="/assets/fonts/Bevan-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Oswald-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/tokens.css?v=18">
-<link rel="stylesheet" href="/assets/css/site.css?v=20">
+<link rel="stylesheet" href="/assets/css/site.css?v=21">
 <script>document.documentElement.classList.add('no-js');try{if(localStorage.getItem('df_age_ok')==='1')document.documentElement.classList.add('age-ok')}catch(e){}</script>
 <!-- Analytics. The first argument is the GA4 Measurement ID (G-…) from Analytics > Admin > Data streams;
      empty keeps Google Analytics off. The second is whether GA may set cookies: false runs it under
@@ -72,6 +72,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
       <a href="/find-us">Find it</a>
       <a class="btn btn-solid btn-small" data-shop="search" href="https://www.checkers.co.za/search?Search=dona+fuego&amp;brand=Fuego+Tequila&amp;utm_source=donafuego&amp;utm_medium=referral&amp;utm_campaign=brand-site" target="_blank" rel="noopener">Order on Sixty60</a>
     </nav>
+    <button class="cart-btn" type="button" data-cart-open hidden aria-label="Cart, 0 items">Cart <span class="cart-count">0</span></button>
   </div>
 </header>
 <!-- /partial:header -->
@@ -82,7 +83,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   <div class="wrap">
     <span class="eyebrow">Legal</span>
     <h1 class="display">Terms of use</h1>
-    <p class="lede">Short, because there is not much to say. Last updated 14 October 2026.</p>
+    <p class="lede">Short, because there is not much to say. Last updated 4 December 2026.</p>
   </div>
 </section>
 
@@ -98,10 +99,10 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
       <p>This site is for people aged 18 and over in South Africa. By using it you confirm that you are 18 or older. We do not sell or market alcohol to anyone under 18, and we do not knowingly collect details from anyone under 18.</p>
 
       <h2>3. What the site is for</h2>
-      <p>The site tells you about Doña Fuego and Fuego Tequila and where to buy them. We do not sell the cans here. Links to Checkers, Sixty60 and the Fuego Tequila online shop take you to sites run by other people, with their own terms and privacy policies. We are not responsible for those sites.</p>
+      <p>The site tells you about Doña Fuego and Fuego Tequila and where to buy them. You can buy the cans and bottles from us: the cart is on this site, and the checkout, payment and order are on our Shopify shop, paid through PayFast, under the terms shown at checkout. We deliver only within South Africa, only to adults, and the courier checks ID. Links to Checkers and Sixty60 take you to sites run by other people, with their own terms and privacy policies. We are not responsible for those sites.</p>
 
       <h2>4. Accuracy</h2>
-      <p>We try to keep prices, store availability and product details correct, but they change. The retailer's price at the till or in the app is the one that counts. If something here is wrong, tell us and we will fix it.</p>
+      <p>We try to keep prices, store availability and product details correct, but they change. On Checkers and Sixty60, the retailer's price at the till or in the app is the one that counts. On our shop, the price at checkout is the one that counts. If something here is wrong, tell us and we will fix it.</p>
 
       <h2>5. Your content</h2>
       <p>If you tag us or send us a photo and we ask to use it, we will only use it with your written permission, with credit, and we will take it down if you ask. We will not use any image that shows anyone who is or looks under 18 with our product, or anything that breaks the South African code for alcohol advertising.</p>
@@ -153,7 +154,29 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=9" defer></script>
+<script src="/assets/js/main.js?v=10" defer></script>
 <!-- /partial:footer -->
+<!-- partial:cart -->
+<div class="cart" id="cart" hidden>
+  <div class="cart-scrim" data-cart-close></div>
+  <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+    <div class="cart-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button type="button" class="cart-x" data-cart-close aria-label="Close the cart">&times;</button>
+    </div>
+    <p class="cart-status" role="status" aria-live="polite"></p>
+    <ul class="cart-lines"></ul>
+    <p class="cart-empty">Nothing in it yet. Start with <a href="/cans">the cans</a> or <a href="/tequila">the bottles</a>.</p>
+    <div class="cart-foot" hidden>
+      <p class="cart-free"></p>
+      <div class="cart-sub"><span>Subtotal</span><strong data-cart-subtotal></strong></div>
+      <a class="btn btn-chilli cart-go" data-cart-checkout href="https://fuegotequila.co.za/cart" rel="noopener">Checkout</a>
+      <p class="cart-note">On our Shopify checkout, paid through PayFast. Courier anywhere in South Africa, 2 to 4 working days. Delivery R100, free from R900. 18+ only: handed to an adult with ID.</p>
+      <button type="button" class="cart-more" data-cart-close>Keep looking</button>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/cart.js?v=1" defer></script>
+<!-- /partial:cart -->
 </body>
 </html>

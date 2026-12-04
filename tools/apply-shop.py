@@ -34,7 +34,7 @@ def direct(slug):
     item = DIRECT['items'].get(slug)
     return (item[0], item[1], url(raw_direct_url(slug))) if item else None
 
-DIRECT_NOTE = ('Goes straight to checkout on our shop, paid through PayFast. '
+DIRECT_NOTE = ('Into your cart here, then checkout on our shop, paid through PayFast. '
                'Courier to your door anywhere in South Africa, 2 to 4 working days. '
                'Delivery R100, free from R900. Handed to an adult with ID.')
 

@@ -22,7 +22,8 @@ this be any other drink, would Sunny screenshot it, does it look like a friend m
 - Brand site, no cart. Cans: every can page, the range, the cooler box and `/find-us`
   link straight to that can's Checkers Sixty60 product page (4-pack, single, 24-pack).
   Bottles: link out to the existing Shopify product pages. Superseded 4 Dec 2026: every
-  can and bottle has a Shopify buy-now link beside the Sixty60 options (`docs/SHOP.md`).
+  can and bottle has a Buy from us option beside the Sixty60 options, into a cart drawer
+  on this site with checkout on Shopify (`docs/SHOP.md`).
 - New domain donafuego.co.za. fuegotequila.co.za keeps running Shopify until redirected;
   plan is to keep the shop on shop.fuegotequila.co.za.
 - Stack: static HTML/CSS/JS on Vercel, same conventions as the other two repositories.

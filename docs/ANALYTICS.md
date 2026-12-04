@@ -36,7 +36,7 @@ what each event means. `CLAUDE.md` has the rules; this file has the setup.
        node tools/sync-partials.js && node tools/check-pages.js
 
    and push. The checker warns while the ID is empty and stops warning once it is set.
-4. Admin, Data display, Events: mark `sixty60_click`, `shop_click` and `form_submit` as key
+4. Admin, Data display, Events: mark `sixty60_click`, `begin_checkout`, `shop_click` and `form_submit` as key
    events. Those are the things the site is for.
 5. Admin, Data settings, Data retention: 14 months.
 6. Admin, Product links, Search Console links: link the property once step 2 below is done.
@@ -96,14 +96,18 @@ Checkers ever shares their referral numbers the site's share is visible.
 
 ## Events the site sends
 
-Names and parameters, as sent by `track()` in `main.js`. All of them are counts.
+Names and parameters, as sent by `track()` in `main.js` (the cart drawer, `cart.js`, sends through the same function). All of them are counts.
 Nothing carries a name, an email address or anything typed into a form.
 
 | Event | When | Parameters |
 |---|---|---|
 | `page_view` | every page (Google's own) | path, title, referrer |
 | `sixty60_click` | a link to checkers.co.za | `can` (slug or `search`), `pack` (`4-pack`, `Single`, `24-pack`, `search`), `link_url`, `link_text`, `page` |
-| `shop_click` | a buy-now link to our Shopify checkout (cans and bottles) | `item` (`margarita`, `blanco`, …), `pack` (`4-pack`, `750ml`), `quantity` (1 to 12, from the stepper), `link_url`, `link_text`, `page` |
+| `add_to_cart` | Buy from us (or + in the cart) put something in the cart | `item` (`margarita`, `blanco`, …), `pack` (`4-pack`, `750ml`), `quantity` (how many were added), `page`; `from: cart` when it was + in the drawer |
+| `remove_from_cart` | − or × in the cart drawer | `item`, `quantity` (how many came out) |
+| `view_cart` | the cart drawer opened | `items` (how many in it), `page` |
+| `begin_checkout` | Checkout in the cart drawer, on to Shopify | `items`, `value` (subtotal in rand), `currency` (`ZAR`) |
+| `shop_click` | a buy-now link straight to Shopify checkout: only when the cart cannot reach Shopify (`fallback: yes`) or JS is off | `item` (`margarita`, `blanco`, …), `pack` (`4-pack`, `750ml`), `quantity` (1 to 12, from the stepper), `link_url`, `link_text`, `page` |
 | `instagram_click` | a link to Instagram | `link_url`, `link_text`, `page` |
 | `outbound_click` | any other off-site link (aware.org.za, the Information Regulator) | `link_url`, `link_text`, `page` |
 | `age_gate` | an answer on the age gate | `answer`: `yes` or `no` |

@@ -25,8 +25,14 @@ R100 delivery, free from R900 (Shopify's General profile).
 
 Before going live: one real order on the Vercel preview, refunded.
 
-The cart drawer (step 3 below) is the next phase. Buy-now links cover one item per
-checkout; a cart lets someone buy a Margarita and a bottle together.
+**Cart drawer (step 3), built 4 Dec 2026.** Buy from us adds to a cart held by Shopify and
+opens a drawer: lines with our names and packshots, quantity, remove, subtotal, how far
+off free delivery, Checkout. `site/assets/js/cart.js` talks to the Storefront API at
+`5bc6d2-b1.myshopify.com` **without a token** (Shopify opens cart and product reads to
+any site, CORS `*`), so the Headless channel is not needed for this. The cart id sits in
+`localStorage` (`df_cart`); a cart that went through checkout comes back empty and is
+dropped. If the API fails, the link falls back to the buy-now link. Checkout is still on
+fuegotequila.co.za until `checkout.donafuego.co.za` is connected (step 2).
 
 ## What is there today
 

@@ -2,8 +2,10 @@
 
 Public brand site for the cans, donafuego.co.za. Static HTML, CSS and vanilla JS on
 Vercel, no build step. Replaces fuegotequila.co.za. Its Shopify store keeps taking the
-orders: every can and bottle here has a Shopify buy-now link straight to checkout, beside
-the Checkers Sixty60 option. `docs/SHOP.md` has the plan.
+orders: every can and bottle here has a Buy from us option beside Checkers Sixty60. With
+JS it goes into the cart drawer (`site/assets/js/cart.js`, `_partials/cart.html`, Shopify
+Storefront API, no token); without JS or if Shopify does not answer, the same link is a
+buy-now link straight to Shopify checkout. `docs/SHOP.md` has the plan.
 
 Three repositories share the brand: this one, the investor site
 (`getluckyjo/donafuego`) and the private dashboard (`getluckyjo/donafuego-dashboard`).

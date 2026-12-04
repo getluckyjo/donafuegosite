@@ -12,6 +12,7 @@
     try { if (window.df_ga && window.gtag) window.gtag('event', name, params); } catch (e) {}
     try { if (window.va) window.va('event', { name: name, data: params }); } catch (e) {}
   }
+  window.dfTrack = track; /* cart.js sends its events through this */
   function slugOf(href) {
     var m = href.match(/\/cans\/([\w-]+)/) || location.pathname.match(/\/cans\/([\w-]+)/);
     return m ? m[1] : '';
@@ -33,6 +34,8 @@
       p.pack = buy[1] || (a.hasAttribute('data-shop') ? 'search' : '');
       track('sixty60_click', p);
     } else if (host === 'fuegotequila.co.za' || host === 'checkout.donafuego.co.za') {
+      /* With the cart drawer on, Buy from us adds to the cart and cart.js sends add_to_cart */
+      if ((a.hasAttribute('data-seller') && html.classList.contains('cart-on')) || a.hasAttribute('data-cart-checkout')) return;
       var item = (a.getAttribute('data-buy') || '').split(':');
       p.item = item[0] || '';
       p.pack = item[1] || '';
