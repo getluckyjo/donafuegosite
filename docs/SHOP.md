@@ -58,7 +58,8 @@ See the WhatsApp. Nothing starts without Shopify staff access and the domain log
 
 ### 1. Audit the Shopify store (1 hour, with access)
 - Sales channels and apps (Facebook & Instagram, Google, payment, delivery).
-- Payment gateway, delivery zones and rates, age check at checkout.
+- Payment gateway is PayFast (Danielle, 4 Dec). Check delivery zones and rates, and
+  the age check at checkout.
 - Store name and sender email (show on checkout and receipts).
 - Where fuegotequila.co.za DNS lives; any email on that domain (MX).
 - Variant ids and stock for all 7 products. Pack sizes for the cans.
