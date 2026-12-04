@@ -11,7 +11,7 @@
 <link rel="preload" href="/assets/fonts/Bevan-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Oswald-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/tokens.css?v=18">
-<link rel="stylesheet" href="/assets/css/site.css?v=19">
+<link rel="stylesheet" href="/assets/css/site.css?v=20">
 <script>document.documentElement.classList.add('no-js');try{if(localStorage.getItem('df_age_ok')==='1')document.documentElement.classList.add('age-ok')}catch(e){}</script>
 <!-- Analytics. The first argument is the GA4 Measurement ID (G-…) from Analytics > Admin > Data streams;
      empty keeps Google Analytics off. The second is whether GA may set cookies: false runs it under
@@ -101,7 +101,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
           <li><span>Alcohol</span><span><span class="tbc">TBC</span></span></li>
           <li><span>Price</span><span data-price="blanco">R469</span></li>
         </ul>
-        <a class="btn btn-solid btn-small" data-shop="direct:blanco" data-buy="blanco:750ml" data-seller="direct" href="https://fuegotequila.co.za/cart/44633254166685:1?utm_source=donafuego&amp;utm_medium=referral&amp;utm_campaign=brand-site" rel="noopener">Buy the Blanco</a>
+        <div class="buy-direct"><a class="btn btn-solid btn-small" data-shop="direct:blanco" data-buy="blanco:750ml" data-seller="direct" href="https://fuegotequila.co.za/cart/44633254166685:1?utm_source=donafuego&amp;utm_medium=referral&amp;utm_campaign=brand-site" rel="noopener">Buy the Blanco<span class="btn-total" data-total></span></a><span class="qty" data-qty hidden><button type="button" class="qty-btn" data-step="-1" aria-label="One fewer bottle">&minus;</button><input class="qty-n" type="number" inputmode="numeric" min="1" max="12" value="1" aria-label="How many bottles"><button type="button" class="qty-btn" data-step="1" aria-label="One more bottle">+</button></span></div>
       </div>
       <div class="card chilli">
         <img class="bottle-shot packshot" src="/assets/products/jalapeno-640.webp" srcset="/assets/products/jalapeno-640.webp 640w, /assets/products/jalapeno-1280.webp 1280w" sizes="80px" width="375" height="1280" alt="Fuego Jalapeño 750ml bottle" loading="lazy" decoding="async">
@@ -112,7 +112,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
           <li><span>Alcohol</span><span><span class="tbc">TBC</span></span></li>
           <li><span>Price</span><span data-price="jalapeno">R469</span></li>
         </ul>
-        <a class="btn btn-chilli btn-small" data-shop="direct:jalapeno" data-buy="jalapeno:750ml" data-seller="direct" href="https://fuegotequila.co.za/cart/44633307414685:1?utm_source=donafuego&amp;utm_medium=referral&amp;utm_campaign=brand-site" rel="noopener">Buy the Jalapeño</a>
+        <div class="buy-direct"><a class="btn btn-chilli btn-small" data-shop="direct:jalapeno" data-buy="jalapeno:750ml" data-seller="direct" href="https://fuegotequila.co.za/cart/44633307414685:1?utm_source=donafuego&amp;utm_medium=referral&amp;utm_campaign=brand-site" rel="noopener">Buy the Jalapeño<span class="btn-total" data-total></span></a><span class="qty" data-qty hidden><button type="button" class="qty-btn" data-step="-1" aria-label="One fewer bottle">&minus;</button><input class="qty-n" type="number" inputmode="numeric" min="1" max="12" value="1" aria-label="How many bottles"><button type="button" class="qty-btn" data-step="1" aria-label="One more bottle">+</button></span></div>
       </div>
       <div class="card coral">
         <img class="bottle-shot packshot" src="/assets/products/reposado-640.webp" srcset="/assets/products/reposado-640.webp 640w, /assets/products/reposado-1280.webp 1280w" sizes="80px" width="376" height="1280" alt="Fuego Reposado 750ml bottle" loading="lazy" decoding="async">
@@ -123,10 +123,10 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
           <li><span>Alcohol</span><span><span class="tbc">TBC</span></span></li>
           <li><span>Price</span><span data-price="reposado">R469</span></li>
         </ul>
-        <a class="btn btn-solid btn-small" data-shop="direct:reposado" data-buy="reposado:750ml" data-seller="direct" href="https://fuegotequila.co.za/cart/44633305940125:1?utm_source=donafuego&amp;utm_medium=referral&amp;utm_campaign=brand-site" rel="noopener">Buy the Reposado</a>
+        <div class="buy-direct"><a class="btn btn-solid btn-small" data-shop="direct:reposado" data-buy="reposado:750ml" data-seller="direct" href="https://fuegotequila.co.za/cart/44633305940125:1?utm_source=donafuego&amp;utm_medium=referral&amp;utm_campaign=brand-site" rel="noopener">Buy the Reposado<span class="btn-total" data-total></span></a><span class="qty" data-qty hidden><button type="button" class="qty-btn" data-step="-1" aria-label="One fewer bottle">&minus;</button><input class="qty-n" type="number" inputmode="numeric" min="1" max="12" value="1" aria-label="How many bottles"><button type="button" class="qty-btn" data-step="1" aria-label="One more bottle">+</button></span></div>
       </div>
     </div>
-    <p class="muted" style="margin-top:28px;font-size:.9rem;max-width:70ch;">The Buy buttons go straight to checkout on our shop, paid through PayFast. Delivery is to adults with ID, within South Africa. Sizes, strengths and tasting notes <span class="tbc">to be confirmed with Danielle</span>.</p>
+    <p class="muted" style="margin-top:28px;font-size:.9rem;max-width:70ch;">The Buy buttons go straight to checkout on our shop, paid through PayFast. Courier to your door anywhere in South Africa, 2 to 4 working days. Delivery R100, free from R900. Handed to an adult with ID. Sizes, strengths and tasting notes <span class="tbc">to be confirmed with Danielle</span>.</p>
   </div>
 </section>
 
@@ -188,7 +188,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=8" defer></script>
+<script src="/assets/js/main.js?v=9" defer></script>
 <!-- /partial:footer -->
 </body>
 </html>

@@ -36,12 +36,43 @@
       var item = (a.getAttribute('data-buy') || '').split(':');
       p.item = item[0] || '';
       p.pack = item[1] || '';
+      var q = (href.match(/\/cart\/\d+:(\d+)/) || [])[1];
+      p.quantity = q ? Number(q) : 1;
       track('shop_click', p);
     } else if (host === 'instagram.com') {
       track('instagram_click', p);
     } else {
       track('outbound_click', p);
     }
+  });
+
+  /* ---- Quantity: the stepper beside each Buy from us link. It rewrites the
+     Shopify buy-now link (/cart/<variant>:<qty>) and shows the total. Without
+     JS the stepper stays hidden and the link buys one. ---- */
+  function rands(n) { return 'R' + (Math.round(n * 100) % 100 ? n.toFixed(2) : String(Math.round(n))); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qty]'), function (box) {
+    var link = box.parentNode.querySelector('a[data-seller="direct"]');
+    var input = box.querySelector('.qty-n');
+    if (!link || !input) return;
+    box.hidden = false;
+    var total = link.querySelector('[data-total]');
+    var slug = (link.getAttribute('data-buy') || '').split(':')[0];
+    var priceEl = total && total.textContent.trim() ? total : document.querySelector('[data-price="' + slug + '"]');
+    var unit = priceEl ? parseFloat(priceEl.textContent.replace(/[^\d.]/g, '')) : NaN;
+    var lead = total && !total.textContent.trim() ? ' \u00b7 ' : '';
+    var max = Number(input.max) || 12;
+    function set(n) {
+      n = Math.max(1, Math.min(max, Math.round(Number(n) || 1)));
+      input.value = n;
+      link.href = link.href.replace(/(\/cart\/\d+):\d+/, '$1:' + n);
+      if (total && !isNaN(unit)) total.textContent = lead + (n > 1 ? n + ' for ' : '') + rands(unit * n);
+    }
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.qty-btn');
+      if (b) set(Number(input.value) + Number(b.getAttribute('data-step')));
+    });
+    input.addEventListener('change', function () { set(input.value); });
+    set(1);
   });
 
   /* ---- Age gate ---- */

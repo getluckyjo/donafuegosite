@@ -2,7 +2,8 @@
 """Write the buy links from tools/shop.json into the pages.
 
 Two ways to buy every product, side by side:
-  - from us: a Shopify buy-now link (/cart/<variant>:1) that goes straight to checkout
+  - from us: a Shopify buy-now link (/cart/<variant>:<qty>) that goes straight to checkout,
+    with a quantity stepper beside it (main.js rewrites the link and total; without JS it buys one)
   - on Checkers Sixty60: the can's product page (cans only)
 
 Every can buy block sits between <!-- shop:KIND:SLUG --> and <!-- /shop:KIND:SLUG -->
@@ -34,7 +35,17 @@ def direct(slug):
     return (item[0], item[1], url(raw_direct_url(slug))) if item else None
 
 DIRECT_NOTE = ('Goes straight to checkout on our shop, paid through PayFast. '
-               'Delivered to an adult with ID, within South Africa.')
+               'Courier to your door anywhere in South Africa, 2 to 4 working days. '
+               'Delivery R100, free from R900. Handed to an adult with ID.')
+
+MAX_QTY = 12
+
+def qty(what):
+    """Quantity stepper. Hidden without JS; main.js wires it to the buy link beside it."""
+    return (f'<span class="qty" data-qty hidden>'
+            f'<button type="button" class="qty-btn" data-step="-1" aria-label="One fewer {what}">&minus;</button>'
+            f'<input class="qty-n" type="number" inputmode="numeric" min="1" max="{MAX_QTY}" value="1" aria-label="How many {what}s">'
+            f'<button type="button" class="qty-btn" data-step="1" aria-label="One more {what}">+</button></span>')
 
 def full(slug):
     name = NAMES[slug]
@@ -42,9 +53,10 @@ def full(slug):
     d = direct(slug)
     if d:
         p, r, u = d
-        out += (f'<span class="buy-label">Buy the {name} from us</span><div class="buy-row">'
+        out += (f'<span class="buy-label">Buy the {name} from us</span><div class="buy-row buy-direct">'
                 f'<a class="buy-opt" href="{u}" rel="noopener" data-buy="{slug}:{p}" data-seller="direct">'
-                f'<strong>{html.escape(p)}</strong><span>{html.escape(r)}</span></a></div>'
+                f'<strong>{html.escape(p)}</strong><span data-total>{html.escape(r)}</span></a>'
+                f'{qty(p.lower())}</div>'
                 f'<p class="buy-note">{DIRECT_NOTE}</p>')
     packs = SHOP['cans'][slug]
     if packs:

@@ -485,6 +485,17 @@ body::after {
 .card .buy-opt span { font-size: 1rem; }
 .card .buy-label { font-size: .7rem; margin-bottom: 8px; }
 .card .buy-note + .buy-label { margin-top: 14px; }
+/* Quantity stepper beside Buy from us (main.js). Hidden without JS: the link then buys one. */
+.buy-direct { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.qty { display: inline-flex; align-items: center; border: 2px solid var(--forest); border-radius: 999px; background: var(--cream); overflow: hidden; }
+.qty-btn { width: 40px; height: 40px; border: 0; background: transparent; color: var(--forest); font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.qty-btn:hover { background: var(--forest); color: var(--cream); }
+.qty-btn:focus-visible, .qty-n:focus-visible { outline: 2px solid var(--chilli); outline-offset: -2px; }
+.qty-n { width: 2.6em; height: 40px; border: 0; background: transparent; color: var(--forest); text-align: center; font: 600 1rem var(--font-caps); -moz-appearance: textfield; appearance: textfield; }
+.qty-n::-webkit-outer-spin-button, .qty-n::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.card .qty-btn { width: 34px; height: 34px; }
+.card .qty-n { height: 34px; }
+.qty[hidden] { display: none; }
 .can-slot { display: flex; flex-direction: column; gap: 12px; }
 .can-slot > a:first-child { text-decoration: none; color: inherit; display: block; }
 .buy-mini {

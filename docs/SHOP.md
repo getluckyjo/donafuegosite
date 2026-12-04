@@ -7,24 +7,23 @@ This replaces the 14 Oct decision "brand site, no cart".
 
 ## Where it stands (4 Dec 2026)
 
-Built, on branch `claude/compassionate-brown-azxoha`: every can and bottle on the site has
+Built: every can and bottle on the site has
 a **Buy from us** option, a Shopify buy-now link (`/cart/<variant-id>:1`) that lands on
 Shopify checkout with the UTM tags kept, beside the Sixty60 options. Prices and links come
 from `tools/shop.json` through `tools/apply-shop.py`. Our price matches Checkers for the
 same pack: R169.99 a 4-pack, R160 the Non-Alc 4-pack, R469 a bottle.
 `node tools/check-shop.js` compares the pages with live Shopify prices.
 
-**Do not deploy until Shopify charges the same.** Four changes in Shopify admin
-(Products), then `node tools/check-shop.js` must pass:
+Shopify charges the same as of 4 Dec 2026: cans R169.99 a 4-pack, Non-Alc R160 (Johannes,
+4 Dec), bottles R469, can descriptions 4 x 250ml. `node tools/check-shop.js` passes 7 of 7.
+Selling online beside Checkers is agreed (Johannes, 4 Dec).
 
-| Product | Shopify today | Change to |
-|---|---|---|
-| Margarita | R200 | R169.99 |
-| Spicy Margarita | R200 | R169.99 |
-| Paloma | R200 | R169.99 |
-| FUEGO BLANCO | R459 | R469 |
+Each Buy from us link has a quantity stepper (1 to 12): `main.js` rewrites the link to
+`/cart/<variant>:<qty>` and shows the total; without JS the stepper stays hidden and the
+link buys one. The note under it: courier anywhere in South Africa, 2 to 4 working days,
+R100 delivery, free from R900 (Shopify's General profile).
 
-While in there: the can descriptions say "4 x 300ML"; the cans are 250ml.
+Before going live: one real order on the Vercel preview, refunded.
 
 The cart drawer (step 3 below) is the next phase. Buy-now links cover one item per
 checkout; a cart lets someone buy a Margarita and a bottle together.
@@ -42,13 +41,11 @@ Checked live on 4 Dec 2026:
 - This site sends cans to Sixty60 through `tools/shop.json` and `tools/apply-shop.py`,
   and bottles to Shopify through three hard links in `site/tequila.html`.
 
-Mismatches to settle before anything goes live:
-- **Blanco** is R459 on Shopify, R469 on `/tequila`.
-- **Can prices.** Checkers sells the 4-pack at R169.99 and a single at R49.99. Shopify
-  sells each can product at R200 (what is in it: a 4-pack, a 6-pack?). Side by side on
-  one page, our own price will be compared with Checkers' on every visit.
-- **Selling cans direct next to Checkers** may touch the Checkers trading terms.
-  Danielle checks with the buyer first.
+Mismatches found then, all settled on 4 Dec: Blanco R459 (now R469), cans R200 (now
+R169.99, a 4-pack of 250ml), selling direct next to Checkers (agreed).
+
+Also found in Shopify, still open: an International delivery zone (R380 to 30+
+countries) and bottles set to keep selling at zero stock. Both are for Danielle.
 
 ## The shape
 

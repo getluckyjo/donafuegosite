@@ -103,7 +103,7 @@ Nothing carries a name, an email address or anything typed into a form.
 |---|---|---|
 | `page_view` | every page (Google's own) | path, title, referrer |
 | `sixty60_click` | a link to checkers.co.za | `can` (slug or `search`), `pack` (`4-pack`, `Single`, `24-pack`, `search`), `link_url`, `link_text`, `page` |
-| `shop_click` | a buy-now link to our Shopify checkout (cans and bottles) | `item` (`margarita`, `blanco`, …), `pack` (`4-pack`, `750ml`), `link_url`, `link_text`, `page` |
+| `shop_click` | a buy-now link to our Shopify checkout (cans and bottles) | `item` (`margarita`, `blanco`, …), `pack` (`4-pack`, `750ml`), `quantity` (1 to 12, from the stepper), `link_url`, `link_text`, `page` |
 | `instagram_click` | a link to Instagram | `link_url`, `link_text`, `page` |
 | `outbound_click` | any other off-site link (aware.org.za, the Information Regulator) | `link_url`, `link_text`, `page` |
 | `age_gate` | an answer on the age gate | `answer`: `yes` or `no` |
