@@ -1,5 +1,5 @@
 {
-  "_readme": "Checkers Sixty60 product pages for every can, the one place to update when Checkers changes a link or price. Prices as listed on checkers.co.za on 15 Oct 2026. After editing, run python3 tools/apply-shop.py to rewrite the buy blocks in the pages.",
+  "_readme": "Every buy link on the site, the one place to change a link or a price. 'cans' are the Checkers Sixty60 product pages (prices as listed on checkers.co.za on 15 Oct 2026). 'direct' is our own Shopify shop: each item is [pack, price, Shopify variant id], and the link is a Shopify buy-now link that goes straight to checkout. Our price matches Checkers for the same pack. After editing, run python3 tools/apply-shop.py, then node tools/check-shop.js to confirm Shopify charges what the pages say.",
   "utm": "utm_source=donafuego&utm_medium=referral&utm_campaign=brand-site",
   "brand_search": "https://www.checkers.co.za/search?Search=dona+fuego&brand=Fuego+Tequila",
   "cans": {
@@ -18,5 +18,18 @@
       ["Case of 24", "R969.99", "https://www.checkers.co.za/product/fuego-tequila-paloma-spirit-cooler-cans-24-x-250ml-10969426PK2"]
     ],
     "non-alc-margarita": []
+  },
+  "direct": {
+    "_readme": "domain: the host Shopify answers on. Move it to checkout.donafuego.co.za once that is Shopify's primary domain (docs/SHOP.md).",
+    "domain": "fuegotequila.co.za",
+    "items": {
+      "margarita": ["4-pack", "R169.99", 47609601065117],
+      "spicy-margarita": ["4-pack", "R169.99", 47609614958749],
+      "paloma": ["4-pack", "R169.99", 47609609715869],
+      "non-alc-margarita": ["4-pack", "R160", 47609628917917],
+      "blanco": ["750ml", "R469", 44633254166685],
+      "jalapeno": ["750ml", "R469", 44633307414685],
+      "reposado": ["750ml", "R469", 44633305940125]
+    }
   }
 }

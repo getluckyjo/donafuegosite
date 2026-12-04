@@ -16,8 +16,9 @@
     var m = href.match(/\/cans\/([\w-]+)/) || location.pathname.match(/\/cans\/([\w-]+)/);
     return m ? m[1] : '';
   }
-  /* Outbound links: Checkers Sixty60 (which can, which pack), the Fuego Tequila
-     bottle shop, Instagram, anything else off-site. One listener, no per-link code. */
+  /* Outbound links: Checkers Sixty60 (which can, which pack), our own Shopify
+     shop's buy-now links (which item, which pack), Instagram, anything else
+     off-site. One listener, no per-link code. */
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href]');
     if (!a) return;
@@ -31,7 +32,10 @@
       p.can = buy[0] || slugOf(href) || 'search';
       p.pack = buy[1] || (a.hasAttribute('data-shop') ? 'search' : '');
       track('sixty60_click', p);
-    } else if (host === 'fuegotequila.co.za') {
+    } else if (host === 'fuegotequila.co.za' || host === 'checkout.donafuego.co.za') {
+      var item = (a.getAttribute('data-buy') || '').split(':');
+      p.item = item[0] || '';
+      p.pack = item[1] || '';
       track('shop_click', p);
     } else if (host === 'instagram.com') {
       track('instagram_click', p);

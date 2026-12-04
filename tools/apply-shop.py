@@ -1,46 +1,106 @@
 #!/usr/bin/env python3
-"""Write the Sixty60 buy links from tools/shop.json into the pages.
+"""Write the buy links from tools/shop.json into the pages.
 
-Every buy block sits between <!-- shop:KIND:SLUG --> and <!-- /shop:KIND:SLUG -->
+Two ways to buy every product, side by side:
+  - from us: a Shopify buy-now link (/cart/<variant>:1) that goes straight to checkout
+  - on Checkers Sixty60: the can's product page (cans only)
+
+Every can buy block sits between <!-- shop:KIND:SLUG --> and <!-- /shop:KIND:SLUG -->
 markers, so this can be rerun whenever a link or price changes.
-KIND is "full" (can pages: every pack) or "mini" (range cards: the 4-pack).
-Links marked data-shop="search" (header, title card, Find Us) get the brand
-search URL, partials included. Run: python3 tools/apply-shop.py, then
-node tools/sync-partials.js
+KIND is "full" (can pages, Find Us: every option) or "mini" (range cards: the 4-pack).
+Links marked data-shop="search" (header, title card, Find Us) get the Sixty60 brand
+search URL, partials included. Links marked data-shop="direct:SLUG" get our buy-now
+link for SLUG, and elements marked data-price="SLUG" get its price (the bottles).
+Run: python3 tools/apply-shop.py, then node tools/sync-partials.js and
+node tools/check-shop.js
 """
 import html, json, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SHOP = json.load(open(os.path.join(ROOT, 'tools', 'shop.json')))
+DIRECT = SHOP['direct']
 NAMES = {'margarita': 'Margarita', 'spicy-margarita': 'Spicy Margarita', 'paloma': 'Paloma', 'non-alc-margarita': 'Non-Alc Margarita'}
+SELLER = 'Doña Fuego'
 
 def url(u):
     return html.escape(u + ('&' if '?' in u else '?') + SHOP['utm'])
 
+def raw_direct_url(slug):
+    return f"https://{DIRECT['domain']}/cart/{DIRECT['items'][slug][2]}:1"
+
+def direct(slug):
+    """(pack, price, escaped buy-now url) or None"""
+    item = DIRECT['items'].get(slug)
+    return (item[0], item[1], url(raw_direct_url(slug))) if item else None
+
+DIRECT_NOTE = ('Goes straight to checkout on our shop, paid through PayFast. '
+               'Delivered to an adult with ID, within South Africa.')
+
 def full(slug):
+    name = NAMES[slug]
+    out = '<div class="buy">'
+    d = direct(slug)
+    if d:
+        p, r, u = d
+        out += (f'<span class="buy-label">Buy the {name} from us</span><div class="buy-row">'
+                f'<a class="buy-opt" href="{u}" rel="noopener" data-buy="{slug}:{p}" data-seller="direct">'
+                f'<strong>{html.escape(p)}</strong><span>{html.escape(r)}</span></a></div>'
+                f'<p class="buy-note">{DIRECT_NOTE}</p>')
     packs = SHOP['cans'][slug]
-    if not packs:
-        return ('<div class="buy"><span class="buy-label">Not on Sixty60 yet</span>'
-                '<p class="buy-note">Ask for it at your Checkers LiquorShop, or <a href="/contact">tell us where you want it</a>.</p></div>')
-    opts = ''.join(
-        f'<a class="buy-opt" href="{url(u)}" target="_blank" rel="noopener" data-buy="{slug}:{p}">'
-        f'<strong>{html.escape(p)}</strong><span>{html.escape(r)}</span></a>' for p, r, u in packs)
-    return (f'<div class="buy"><span class="buy-label">Order the {NAMES[slug]} on Checkers Sixty60</span>'
-            f'<div class="buy-row">{opts}</div>'
-            '<p class="buy-note">Opens Checkers Sixty60, on the web or in the app. Delivered to an adult with ID, '
-            'during liquor trading hours. If it shows out of stock, your nearest store has sold through.</p></div>')
+    if packs:
+        opts = ''.join(
+            f'<a class="buy-opt" href="{url(u)}" target="_blank" rel="noopener" data-buy="{slug}:{p}">'
+            f'<strong>{html.escape(p)}</strong><span>{html.escape(r)}</span></a>' for p, r, u in packs)
+        label = 'Or order it on Checkers Sixty60' if d else f'Order the {name} on Checkers Sixty60'
+        out += (f'<span class="buy-label">{label}</span>'
+                f'<div class="buy-row">{opts}</div>'
+                '<p class="buy-note">Opens Checkers Sixty60, on the web or in the app. Delivered to an adult with ID, '
+                'during liquor trading hours. If it shows out of stock, your nearest store has sold through.</p>')
+    else:
+        out += ('<span class="buy-label">Not on Sixty60 yet</span>'
+                '<p class="buy-note">Ask for it at your Checkers LiquorShop, or <a href="/contact">tell us where you want it</a>.</p>')
+    return out + '</div>'
 
 def mini(slug):
+    d = direct(slug)
     packs = SHOP['cans'][slug]
-    if not packs:
-        return '<span class="buy-mini off">Not on Sixty60 yet</span>'
-    p, r, u = packs[0]
-    return (f'<a class="buy-mini" href="{url(u)}" target="_blank" rel="noopener" data-buy="{slug}:{p}">'
-            f'<span class="buy-verb">Order a </span>{p.lower()} · {r}</a>')
+    out = '<span class="buy-pair">'
+    if d:
+        p, r, u = d
+        out += (f'<a class="buy-mini" href="{u}" rel="noopener" data-buy="{slug}:{p}" data-seller="direct">'
+                f'<span class="buy-verb">Buy a </span>{html.escape(p.lower())} · {html.escape(r)}</a>')
+    if packs:
+        p, r, u = packs[0]
+        if d:
+            out += (f'<a class="buy-mini alt" href="{url(u)}" target="_blank" rel="noopener" data-buy="{slug}:{p}">'
+                    f'<span class="buy-verb">Or on </span>Sixty60</a>')
+        else:
+            out += (f'<a class="buy-mini" href="{url(u)}" target="_blank" rel="noopener" data-buy="{slug}:{p}">'
+                    f'<span class="buy-verb">Order a </span>{html.escape(p.lower())} · {html.escape(r)}</a>')
+    if not d and not packs:
+        out += '<span class="buy-mini off">Not on Sixty60 yet</span>'
+    return out + '</span>'
 
 def offers(slug):
-    return [{'@type': 'Offer', 'name': p, 'price': r.lstrip('R'), 'priceCurrency': 'ZAR', 'url': u,
+    out = []
+    item = DIRECT['items'].get(slug)
+    if item:
+        out.append({'@type': 'Offer', 'name': item[0], 'price': item[1].lstrip('R'), 'priceCurrency': 'ZAR',
+                    'url': raw_direct_url(slug), 'availability': 'https://schema.org/InStock',
+                    'seller': {'@type': 'Organization', 'name': SELLER}})
+    out += [{'@type': 'Offer', 'name': p, 'price': r.lstrip('R'), 'priceCurrency': 'ZAR', 'url': u,
              'seller': {'@type': 'Organization', 'name': 'Checkers Sixty60'}} for p, r, u in SHOP['cans'][slug]]
+    return out
+
+def direct_href(m):
+    slug = m.group(2)
+    if slug not in DIRECT['items']:
+        raise SystemExit(f'data-shop="direct:{slug}" has no entry in shop.json direct.items')
+    return m.group(1) + url(raw_direct_url(slug)) + m.group(3)
+
+def price_text(m):
+    slug = m.group(2)
+    return m.group(1) + html.escape(DIRECT['items'][slug][1]) + m.group(3)
 
 changed = 0
 SEARCH = url(SHOP['brand_search'])
@@ -54,14 +114,18 @@ for dirpath, _, files in os.walk(os.path.join(ROOT, 'site')):
         s = re.sub(r'(<!-- shop:(full|mini):([a-z-]+) -->).*?(<!-- /shop:\2:\3 -->)',
                    lambda m: m.group(1) + (full if m.group(2) == 'full' else mini)(m.group(3)) + m.group(4), s, flags=re.S)
         s = re.sub(r'(<a [^>]*data-shop="search"[^>]*href=")[^"]*(")', lambda m: m.group(1) + SEARCH + m.group(2), s)
+        s = re.sub(r'(<a [^>]*data-shop="direct:([a-z-]+)"[^>]*href=")[^"]*(")', direct_href, s)
+        s = re.sub(r'(<[a-z]+ [^>]*data-price="([a-z-]+)"[^>]*>)[^<]*(<)', price_text, s)
         # Product structured data: keep the offers in step with the links
         m = re.search(r'/cans/([a-z-]+)\.html$', p.replace(os.sep, '/'))
-        if m and SHOP['cans'].get(m.group(1)):
+        if m and offers(m.group(1)):
             def ld(match):
                 data = json.loads(match.group(1))
+                if data.get('@type') != 'Product':
+                    return match.group(0)
                 data['offers'] = offers(m.group(1))
                 return '<script type="application/ld+json">\n' + json.dumps(data, indent=2, ensure_ascii=False) + '\n</script>'
-            s = re.sub(r'<script type="application/ld\+json">\s*(\{.*?"@type": "Product".*?\})\s*</script>', ld, s, count=1, flags=re.S)
+            s = re.sub(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', ld, s, flags=re.S)
         if s != before:
             open(p, 'w').write(s)
             changed += 1

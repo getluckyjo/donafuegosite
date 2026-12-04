@@ -36,8 +36,8 @@ what each event means. `CLAUDE.md` has the rules; this file has the setup.
        node tools/sync-partials.js && node tools/check-pages.js
 
    and push. The checker warns while the ID is empty and stops warning once it is set.
-4. Admin, Data display, Events: mark `sixty60_click` and `form_submit` as key events.
-   Those are the two things the site is for.
+4. Admin, Data display, Events: mark `sixty60_click`, `shop_click` and `form_submit` as key
+   events. Those are the things the site is for.
 5. Admin, Data settings, Data retention: 14 months.
 6. Admin, Product links, Search Console links: link the property once step 2 below is done.
 7. Admin, Property access: add Danielle as Viewer.
@@ -103,7 +103,7 @@ Nothing carries a name, an email address or anything typed into a form.
 |---|---|---|
 | `page_view` | every page (Google's own) | path, title, referrer |
 | `sixty60_click` | a link to checkers.co.za | `can` (slug or `search`), `pack` (`4-pack`, `Single`, `24-pack`, `search`), `link_url`, `link_text`, `page` |
-| `shop_click` | a link to the Fuego Tequila bottle shop | `link_url`, `link_text`, `page` |
+| `shop_click` | a buy-now link to our Shopify checkout (cans and bottles) | `item` (`margarita`, `blanco`, …), `pack` (`4-pack`, `750ml`), `link_url`, `link_text`, `page` |
 | `instagram_click` | a link to Instagram | `link_url`, `link_text`, `page` |
 | `outbound_click` | any other off-site link (aware.org.za, the Information Regulator) | `link_url`, `link_text`, `page` |
 | `age_gate` | an answer on the age gate | `answer`: `yes` or `no` |

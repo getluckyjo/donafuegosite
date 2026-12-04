@@ -1,8 +1,9 @@
 # Doña Fuego consumer site
 
 Public brand site for the cans, donafuego.co.za. Static HTML, CSS and vanilla JS on
-Vercel, no build step. Replaces fuegotequila.co.za (Shopify), which stays up for the
-bottle shop and is linked to, not rebuilt.
+Vercel, no build step. Replaces fuegotequila.co.za. Its Shopify store keeps taking the
+orders: every can and bottle here has a Shopify buy-now link straight to checkout, beside
+the Checkers Sixty60 option. `docs/SHOP.md` has the plan.
 
 Three repositories share the brand: this one, the investor site
 (`getluckyjo/donafuego`) and the private dashboard (`getluckyjo/donafuego-dashboard`).
@@ -44,6 +45,10 @@ beyond what Danielle has confirmed for the public.
   each. Keep new content inside that frame rather than adding brand-site sections.
 - **Cast names** stay off the page until that guest has said yes: the card keeps an empty,
   hidden `<p class="name" data-cast="<id>" hidden>`. Never guess a name.
+- **Prices and buy links** live in `tools/shop.json` only: Sixty60 links per can, and our
+  Shopify variants (`direct`). Our price matches Checkers for the same pack. Edit there,
+  run `python3 tools/apply-shop.py`, then `node tools/check-shop.js`, which fails if
+  Shopify charges anything other than what the pages say. Never hand-edit a buy block.
 - **Analytics**: the GA4 Measurement ID and the cookie switch live in `site/_partials/head.html`;
   events are sent through `track()` in `site/assets/js/main.js` and listed in `docs/ANALYTICS.md`.
   Keep that list and the privacy page in step with what the code sends.
@@ -54,6 +59,7 @@ beyond what Danielle has confirmed for the public.
     node tools/dev-server.js        # http://localhost:4321
     node tools/build-sitemap.js     # after adding or removing a page
     node tools/check-pages.js       # must pass before pushing
+    node tools/check-shop.js        # live Shopify prices match the pages; before any deploy
 
 ## Deploy
 Fast-forward `main`; the `donafuegosite` Vercel project builds it and serves donafuego.co.za.

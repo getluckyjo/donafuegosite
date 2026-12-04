@@ -464,7 +464,7 @@ body::after {
   .fan-wall { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
 }
 
-/* ---- Order on Sixty60 ---- */
+/* ---- Buy: from us (Shopify) and on Sixty60 ---- */
 .buy { margin-top: 1.4rem; }
 .buy-label { display: block; font-family: var(--font-caps); font-weight: 600; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--forest); margin-bottom: 10px; }
 .buy-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -480,9 +480,11 @@ body::after {
 .buy-opt:first-child { background: var(--chilli); border-color: var(--chilli); }
 .buy-opt:first-child:hover { background: #7E0000; border-color: #7E0000; }
 .buy-note { font-size: .82rem; color: var(--ink-soft); margin-top: 10px; max-width: 52ch; }
+.buy-note + .buy-label { margin-top: 20px; }
 .card .buy-opt { min-width: 0; padding: 8px 14px 9px; }
 .card .buy-opt span { font-size: 1rem; }
-.card .buy-label { display: none; }
+.card .buy-label { font-size: .7rem; margin-bottom: 8px; }
+.card .buy-note + .buy-label { margin-top: 14px; }
 .can-slot { display: flex; flex-direction: column; gap: 12px; }
 .can-slot > a:first-child { text-decoration: none; color: inherit; display: block; }
 .buy-mini {
@@ -491,8 +493,13 @@ body::after {
 }
 .buy-mini:hover { background: #7E0000; color: var(--cream); }
 .buy-mini.off { background: transparent; color: var(--ink-soft); border-color: var(--line); }
+.buy-pair { align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.buy-mini.alt { background: transparent; color: var(--forest); border-color: var(--forest); }
+.buy-mini.alt:hover { background: var(--forest); color: var(--cream); }
 .band-forest .buy-mini { background: var(--cream); color: var(--forest); border-color: var(--cream); }
 .band-forest .buy-mini:hover { background: var(--white); color: var(--forest); }
+.band-forest .buy-mini.alt { background: transparent; color: var(--cream); border-color: var(--cream); }
+.band-forest .buy-mini.alt:hover { background: var(--cream); color: var(--forest); }
 .band-forest .buy-mini.off { background: transparent; color: #CBDDBF; border-color: rgba(203,221,191,.4); }
 
 /* ---------- Packshots: the label renders, cut out ---------- */

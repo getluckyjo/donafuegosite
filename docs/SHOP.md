@@ -5,6 +5,30 @@ bottle on donafuego.co.za can be bought two ways: from us, with a cart on this s
 on Checkers Sixty60. fuegotequila.co.za stops being a website and becomes a redirect.
 This replaces the 14 Oct decision "brand site, no cart".
 
+## Where it stands (4 Dec 2026)
+
+Built, on branch `claude/compassionate-brown-azxoha`: every can and bottle on the site has
+a **Buy from us** option, a Shopify buy-now link (`/cart/<variant-id>:1`) that lands on
+Shopify checkout with the UTM tags kept, beside the Sixty60 options. Prices and links come
+from `tools/shop.json` through `tools/apply-shop.py`. Our price matches Checkers for the
+same pack: R169.99 a 4-pack, R160 the Non-Alc 4-pack, R469 a bottle.
+`node tools/check-shop.js` compares the pages with live Shopify prices.
+
+**Do not deploy until Shopify charges the same.** Four changes in Shopify admin
+(Products), then `node tools/check-shop.js` must pass:
+
+| Product | Shopify today | Change to |
+|---|---|---|
+| Margarita | R200 | R169.99 |
+| Spicy Margarita | R200 | R169.99 |
+| Paloma | R200 | R169.99 |
+| FUEGO BLANCO | R459 | R469 |
+
+While in there: the can descriptions say "4 x 300ML"; the cans are 250ml.
+
+The cart drawer (step 3 below) is the next phase. Buy-now links cover one item per
+checkout; a cart lets someone buy a Margarita and a bottle together.
+
 ## What is there today
 
 Checked live on 4 Dec 2026:
@@ -79,7 +103,7 @@ See the WhatsApp. Nothing starts without Shopify staff access and the domain log
 - Fill in product titles, descriptions and specs to match the site, for receipts and for
   the Meta and Google catalogues.
 
-### 3. Build the shop into this repo (2 to 3 days)
+### 3. Cart drawer in this repo (2 to 3 days, next phase)
 - `tools/shop.json`: each can and bottle gets a `direct` entry (variant id, pack,
   fallback price) beside the Sixty60 entries. `tools/apply-shop.py` writes both options
   into the buy blocks. Prices in the HTML are the fallback; the script refreshes them live
