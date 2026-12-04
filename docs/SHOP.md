@@ -137,6 +137,30 @@ See the WhatsApp. Nothing starts without Shopify staff access and the domain log
 - Preview on Vercel, place real orders for one can and one bottle, refund both.
 
 ### 4. Retire fuegotequila.co.za (1 hour, then watch for 2 weeks)
+
+**Status, 4 Dec 2026.** Half done.
+- Done: the Shopify theme ("Fuego online shop") no longer works as a shop. Each theme
+  page sends the visitor to its match on donafuego.co.za, using the table below:
+  canonical link, `noindex`, meta refresh and `location.replace`, all in
+  `snippets/retire-redirect.liquid`, rendered at the top of `layout/theme.liquid`.
+  Pages left alone: customer accounts, policies, the password and gift card pages,
+  and the theme editor. The store has no policies filled in yet (every
+  `/policies/*` is a 404, so it goes home); see the open item below. Checkout, order status and
+  buy-now links are not theme pages and are unaffected.
+- Ready but not live: the host-matched 301s below are in `vercel.json`. They do
+  nothing until fuegotequila.co.za points at Vercel.
+- Waiting on whoever holds the domain. fuegotequila.co.za's DNS is on Google Cloud
+  DNS (`ns-cloud-b1..b4.googledomains.com`) and its mail goes to
+  `mx.fuegotequila.co.za.cust.b.hostedemail.com`. That is the pattern for a domain
+  bought through Shopify, which edits DNS in Settings, Domains. Then: keep it
+  registered at Shopify; in its DNS settings point `@` A at `76.76.21.21` and `www`
+  CNAME at `cname.vercel-dns.com`; keep the MX and `_dmarc` records exactly as they
+  are; add both hosts to the `donafuegosite` Vercel project. If Shopify will not
+  release `@` and `www` while the domain is connected, transfer the domain out
+  first (up to 5 days; the risk below).
+- Open: Shopify, Settings, Policies is empty, so checkout shows no refund, privacy
+  or terms links. Fill them in from `/legal/terms` and `/legal/privacy` once the
+  attorney has signed those off.
 - Add `fuegotequila.co.za` and `www.fuegotequila.co.za` to the `donafuegosite` Vercel
   project; point DNS at Vercel. Keep any MX records exactly as they are. Remove the
   domain from Shopify.
@@ -149,10 +173,10 @@ See the WhatsApp. Nothing starts without Shopify staff access and the domain log
   | `/products/n-a-margarita` | `/cans/non-alc-margarita` |
   | `/collections/our-tequila` | `/tequila` |
   | `/collections/*` | `/cans` |
+  | `/cart/<variant>:<qty>` (old buy-now links, QR codes) | `checkout.donafuego.co.za/cart/<same>` |
   | `/cart` | `/` (cart drawer) |
-  | `/account*`, `/orders/*`, `/checkouts/*` | `checkout.donafuego.co.za/<same>` |
+  | `/account*`, `/orders/*`, `/checkouts/*`, `/policies/*` | `checkout.donafuego.co.za/<same>` |
   | `/pages/contact` | `/contact` |
-  | `/policies/privacy-policy`, `terms-of-service`, `refund-policy`, `shipping-policy` | `/legal/privacy`, `/legal/terms` |
   | `/blogs/*`, everything else | `/` |
 
 - Search Console: add fuegotequila.co.za, run Change of Address to donafuego.co.za.

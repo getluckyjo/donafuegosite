@@ -6,6 +6,149 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/products/:h(margarita|paloma|spicy-margarita)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://donafuego.co.za/cans/:h",
+      "permanent": true
+    },
+    {
+      "source": "/products/n-a-margarita",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://donafuego.co.za/cans/non-alc-margarita",
+      "permanent": true
+    },
+    {
+      "source": "/products/:h(fuego-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://donafuego.co.za/tequila",
+      "permanent": true
+    },
+    {
+      "source": "/collections/our-tequila",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://donafuego.co.za/tequila",
+      "permanent": true
+    },
+    {
+      "source": "/collections/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://donafuego.co.za/cans",
+      "permanent": true
+    },
+    {
+      "source": "/cart/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://checkout.donafuego.co.za/cart/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/cart",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://donafuego.co.za/",
+      "permanent": true
+    },
+    {
+      "source": "/account/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://checkout.donafuego.co.za/account/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/orders/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://checkout.donafuego.co.za/orders/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/checkouts/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://checkout.donafuego.co.za/checkouts/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/policies/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://checkout.donafuego.co.za/policies/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/pages/contact",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://donafuego.co.za/contact",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?fuegotequila\\.co\\.za"
+        }
+      ],
+      "destination": "https://donafuego.co.za/",
+      "permanent": true
+    },
+    {
       "source": "/shop",
       "destination": "https://checkout.donafuego.co.za/collections/all",
       "permanent": false
