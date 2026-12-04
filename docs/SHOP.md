@@ -46,7 +46,8 @@ R169.99, a 4-pack of 250ml), selling direct next to Checkers (agreed).
 
 Also found in Shopify and settled on 4 Dec (Johannes): the International delivery zone
 (R380 to 30+ countries) is deleted, so Shopify delivers in South Africa only. Bottles keep
-selling at zero stock on purpose (stock on hand); cans stop at zero.
+selling at zero stock on purpose, and so do the cans (stock on hand): all 7 are set to
+"continue selling when out of stock".
 
 ## The shape
 
