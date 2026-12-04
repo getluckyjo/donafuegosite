@@ -34,6 +34,14 @@ any site, CORS `*`), so the Headless channel is not needed for this. The cart id
 dropped. If the API fails, the link falls back to the buy-now link. Checkout runs on
 `checkout.donafuego.co.za`, Shopify's primary domain since 4 Dec 2026 (step 2).
 
+**Product images, 4 Dec 2026.** Each Shopify product has one image: the site's
+packshot (`site/assets/products/<slug>-1280.webp`) centred on a white 1500 × 1500
+square, saved as `dona-fuego-<slug>.jpg`, with alt text naming the product and pack.
+These show at checkout, in order emails and in the Meta and Google catalogues. The
+old images (old can designs, extra bottle angles) are detached from the products but
+still in Shopify, Content, Files. If a packshot changes, rebuild the square the same
+way and swap it on the product.
+
 ## What is there today
 
 Checked live on 4 Dec 2026:
