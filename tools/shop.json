@@ -20,8 +20,8 @@
     "non-alc-margarita": []
   },
   "direct": {
-    "_readme": "domain: the host Shopify answers on. Move it to checkout.donafuego.co.za once that is Shopify's primary domain (docs/SHOP.md).",
-    "domain": "fuegotequila.co.za",
+    "_readme": "domain: the host Shopify answers on, its primary domain. fuegotequila.co.za redirects here.",
+    "domain": "checkout.donafuego.co.za",
     "items": {
       "margarita": ["4-pack", "R169.99", 47609601065117],
       "spicy-margarita": ["4-pack", "R169.99", 47609614958749],

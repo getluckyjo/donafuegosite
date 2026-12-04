@@ -7,7 +7,7 @@
   "redirects": [
     {
       "source": "/shop",
-      "destination": "https://fuegotequila.co.za/collections/all",
+      "destination": "https://checkout.donafuego.co.za/collections/all",
       "permanent": false
     },
     {
