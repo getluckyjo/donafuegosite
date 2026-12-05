@@ -118,14 +118,14 @@ is in `tools/shoot-manifest.json`.
 | URL | File | Status |
 |---|---|---|
 | `/` | `site/index.html` | the episode: cold open, cooler box, what's in the can, cast, fan wall, three scenes |
-| `/cans` | `site/cans.html` | drafted |
-| `/cans/margarita` `/cans/spicy-margarita` `/cans/paloma` `/cans/non-alc-margarita` | `site/cans/*.html` | drafted; Non-Alc specs TBC |
-| `/find-us` | `site/find-us.html` | drafted; Sixty60 buy blocks live, store list to come |
+| `/cans` | `site/cans.html` | live |
+| `/cans/margarita` `/cans/spicy-margarita` `/cans/paloma` `/cans/non-alc-margarita` | `site/cans/*.html` | live |
+| `/find-us` | `site/find-us.html` | live |
 | `/story` | redirect to `/#created-by` | done |
-| `/serves` | `site/serves.html` | drafted |
-| `/tequila` | `site/tequila.html` | drafted; bottle specs TBC, R469 each |
-| `/contact` | `site/contact.html` | drafted; every card and the form go to sales@dona.co.za |
-| `/legal/terms` `/legal/privacy` | `site/legal/*.html` | drafted for attorney review |
+| `/serves` | `site/serves.html` | live |
+| `/tequila` | `site/tequila.html` | live; 750ml, 40% alc. vol., R469 each |
+| `/contact` | `site/contact.html` | live; every card and the form go to sales@dona.co.za |
+| `/legal/terms` `/legal/privacy` | `site/legal/*.html` | live |
 | `/404` | `site/404.html` | done |
 | `/shop` | redirect in `vercel.json` to the Shopify collection | done |
 | `/api/subscribe` | `api/subscribe.js` | live through Resend: sign-ups go to the "Doña Fuego" segment, contact messages send from the verified donafuego.co.za domain |
@@ -184,21 +184,19 @@ Each has a placeholder in the build, so nothing blocks review of the draft.
 3. **Cast names and consent.** See the table above.
 4. **Held-back frames.** Eight frames are out pending an age or background check; the list
    is in `tools/shoot-manifest.json`. Clear them with Danielle to use them.
-5. **Facts to confirm with Danielle.** Store count for public use; Sixty60 prices in `tools/shop.json`;
-   can size (Brand Kit 250ml, Shopify listing says 300ml); Non-Alc
-   ABV and on-pack class; launch wording. Every one is marked `tbc` in the pages.
-6. **Bottle specs.** ABV, size and tasting notes for Blanco, Jalapeño and Reposado (all
-   three are R469). Fix the "reposade" product URL in Shopify and add a redirect.
+5. **Published facts.** The pages carry no `tbc` marks. Cans are 250ml at 7%; the Non-Alc is
+   300ml at 0%. Bottles are 750ml at 40% alc. vol., R469 each. `check-shop.js` keeps the
+   prices in step with Shopify.
+6. **Bottle URLs.** Fix the "reposade" product URL in Shopify and add a redirect.
 7. **Contact details.** Email is sales@dona.co.za on every contact card and behind the
    form. The terms page (and the Shopify policies, `docs/SHOPIFY-POLICIES.md`) give the
    street address from Shopify's store settings, 5 Jig Road, Montague Gardens, Cape Town
-   7441, marked `tbc` until Danielle confirms it can be public. Also to confirm: the
+   7441, published. Internal notes, not on the page: the
    company name (the site says Doña Distillery (Pty) Ltd, Shopify says "D distillery PTY
-   Ltd"), the registration number, and a phone number, if one should be public.
+   Ltd"), the registration number, and a phone number, if one should ever be public.
 8. **Social.** Keep @drink_fuego_tequila or move to a Doña Fuego handle. TikTok yes or no.
-9. **Company and legal.** Registered entity and number for the footer; attorney review of
-   `legal/terms` and `legal/privacy`; information officer's name; confirm the ARA
-   responsible-drinking wording.
+9. **Company and legal.** The terms and privacy pages are live as standard South African
+   terms (ECTA, CPA, POPIA). The information officer is reached through the contact page.
 10. **Shop and redirects.** Shopify moves into this site (cart here, checkout on
     checkout.donafuego.co.za) and fuegotequila.co.za becomes a redirect. `docs/SHOP.md` has the plan, the redirect map and the asks. The
     site itself serves from the `donafuegosite` Vercel project on donafuego.co.za.

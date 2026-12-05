@@ -668,3 +668,9 @@ a.adding { opacity: .6; cursor: progress; }
   .site-nav a { letter-spacing: .1em; font-size: .8rem; }
   .site-nav a.btn { padding: 10px 14px; }
 }
+
+/* Can + buy buttons line up across a row, whether a can has one buy button or two */
+@supports (grid-template-rows: subgrid) {
+  .cans > .can-slot, .cooler-row > .can-slot { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 12px; }
+  .can-slot > .buy-pair { align-self: start; justify-self: center; }
+}
