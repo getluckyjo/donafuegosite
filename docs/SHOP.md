@@ -159,8 +159,8 @@ See the WhatsApp. Nothing starts without Shopify staff access and the domain log
   canonical link, `noindex`, meta refresh and `location.replace`, all in
   `snippets/retire-redirect.liquid`, rendered at the top of `layout/theme.liquid`.
   Pages left alone: customer accounts, policies, the password and gift card pages,
-  and the theme editor. The store has no policies filled in yet (every
-  `/policies/*` is a 404, so it goes home); see the open item below. Checkout, order status and
+  and the theme editor. All five `/policies/*` pages are filled in and serve on
+  checkout.donafuego.co.za. Checkout, order status and
   buy-now links are not theme pages and are unaffected.
 - Ready but not live: the host-matched 301s below are in `vercel.json`. They do
   nothing until fuegotequila.co.za points at Vercel.
@@ -175,8 +175,10 @@ See the WhatsApp. Nothing starts without Shopify staff access and the domain log
   first (up to 5 days; the risk below).
 - Policies: the text for Shopify, Settings, Policies is in `docs/SHOPIFY-POLICIES.md`
   (refund, shipping, terms, privacy, contact), short versions of `/legal/terms`, which
-  now covers ordering, delivery and returns. Pasted by hand: the connector has no
-  `write_legal_policies` scope.
+  covers ordering, delivery and returns. Live, and linked from checkout. Edits go in by
+  hand in the admin (the connector has no `write_legal_policies` scope); change the doc too.
+- Checkout settings: prices include VAT (15%, shown as "Including R… in taxes"), and the
+  email sign-up box starts unticked (POPIA). Both set in the admin.
 - Add `fuegotequila.co.za` and `www.fuegotequila.co.za` to the `donafuegosite` Vercel
   project; point DNS at Vercel. Keep any MX records exactly as they are. Remove the
   domain from Shopify.
