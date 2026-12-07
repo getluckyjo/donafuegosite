@@ -207,10 +207,9 @@ Each has a placeholder in the build, so nothing blocks review of the draft.
     Checkers lists it.
 12. **Search Console and Web Analytics.** The build carries Google Analytics 4 (no-cookie
     mode) with its Measurement ID set, Vercel Web Analytics, the click events and the
-    sitemap. Still to do in the dashboards: submit the sitemap in Search Console (the domain's
-    verification TXT is already in Vercel DNS), import the site into Bing Webmaster Tools, and
-    switch Web Analytics on in the Vercel project. `docs/SEO.md` and `docs/ANALYTICS.md` have
-    the steps.
+    sitemap. Search Console and Bing Webmaster Tools are set up, sitemap submitted to both
+    (`docs/SEO.md`). Still to do: switch Web Analytics on in the Vercel project
+    (`docs/ANALYTICS.md`).
 13. **Final copy.** Drafts are in brand voice. Clarissa or Danielle sign off before launch.
 
 ## Later, once the above is in

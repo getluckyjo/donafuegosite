@@ -56,20 +56,18 @@ Google treats a legal age gate as allowed, not as an intrusive interstitial.
     node tools/build-sitemap.js     # if pages were added or removed
     node tools/indexnow.js          # or: node tools/indexnow.js /cans /tequila
 
-## Dashboard steps (need a person)
+## Dashboards
 
-1. **Google Search Console.** The domain is already verified: a `google-site-verification`
-   TXT record, carried over from GoDaddy, is on the domain in Vercel DNS. Find the Google
-   account that owns the property (Danielle's, most likely), add Johannes as an owner under
-   Settings, Users and permissions, then Sitemaps, submit `https://donafuego.co.za/sitemap.xml`.
-   If nobody has it: Add property, Domain, `donafuego.co.za`, and send the new TXT value to
-   be added in Vercel DNS.
-2. **Bing Webmaster Tools** (bing.com/webmasters): sign in, Import from Google Search Console.
-   That verifies the site and brings the sitemap across in one go. Bing feeds ChatGPT search
-   and Copilot.
-3. **Vercel bot protection.** Vercel's firewall shows a "Security Checkpoint" to traffic it
-   finds suspicious. Verified search and AI crawlers pass it, but check Project, Firewall,
-   Bot Management: leave "AI Bots" on Allow (not Deny), and do not switch on Attack Challenge
-   Mode except during an actual attack.
-4. **Google Business Profile** (optional, later): a profile for Doña Distillery, Cape Town,
-   linking to donafuego.co.za, helps "near me" and map searches.
+- **Google Search Console**: domain property `sc-domain:donafuego.co.za`, verified by the
+  `google-site-verification` TXT record in Vercel DNS. Sitemap submitted 7 December 2026; every
+  page indexed. The Composio Search Console connection can list sitemaps and inspect URLs.
+- **Bing Webmaster Tools**: imported from Search Console, sitemap submitted. IndexNow key
+  accepted (the API answers 200). Bing feeds ChatGPT search and Copilot.
+- **Vercel bot protection**: Vercel shows a "Security Checkpoint" to traffic it finds
+  suspicious. Verified search and AI crawlers pass it. In Project, Firewall, Bot Management,
+  keep "AI Bots" on Allow, and use Attack Challenge Mode only during an actual attack.
+- **Google Business Profile** (optional, later): a profile for Doña Distillery, Cape Town,
+  linking to donafuego.co.za, helps "near me" and map searches.
+
+Structured-data warnings left on purpose: "missing review / aggregateRating". There are no
+reviews to mark up, and they are optional.
