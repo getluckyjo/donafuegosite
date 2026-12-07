@@ -54,6 +54,9 @@ beyond what Danielle has confirmed for the public.
 - **Analytics**: the GA4 Measurement ID and the cookie switch live in `site/_partials/head.html`;
   events are sent through `track()` in `site/assets/js/main.js` and listed in `docs/ANALYTICS.md`.
   Keep that list and the privacy page in step with what the code sends.
+- **SEO and AI search**: `docs/SEO.md`. Share images are built by `node tools/build-og.js`
+  (bump their `?v=`); structured-data offers come from `apply-shop.py`; keep `site/llms.txt`
+  in step with the facts on the pages. AI crawlers are allowed on purpose.
 - **Fan wall** shows only what Danielle has put in the Drive Fan Wall folder. Nothing is
   pulled from Instagram automatically, and nothing goes up without the fan's permission.
 
@@ -62,6 +65,7 @@ beyond what Danielle has confirmed for the public.
     node tools/build-sitemap.js     # after adding or removing a page
     node tools/check-pages.js       # must pass before pushing
     node tools/check-shop.js        # live Shopify prices match the pages; before any deploy
+    node tools/indexnow.js          # after a deploy: Bing and others recrawl now (docs/SEO.md)
 
 ## Deploy
 Fast-forward `main`; the `donafuegosite` Vercel project builds it and serves donafuego.co.za.

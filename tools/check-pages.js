@@ -52,6 +52,20 @@ for (const file of all) {
   if (!/<main[\s>]/.test(html)) err(f, 'no <main>');
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) err(f, 'exactly one <h1> expected');
 
+  // Search and sharing: a share image that exists, and structured data that parses
+  const ogi = (html.match(/property="og:image" content="https:\/\/donafuego\.co\.za(\/[^"?]+)/) || [])[1];
+  if (!ogi || !fs.existsSync(path.join(ROOT, ogi))) err(f, `og:image missing on disk: ${ogi}`);
+  const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const types = [];
+  for (const raw of lds) {
+    try { const j = JSON.parse(raw); for (const n of j['@graph'] || [j]) types.push(n['@type']); }
+    catch (e) { err(f, `structured data does not parse: ${e.message}`); }
+  }
+  const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
+  const home = /<link rel="canonical" href="https:\/\/donafuego\.co\.za\/">/.test(html);
+  if (!noindex && !home && !types.includes('BreadcrumbList')) err(f, 'no BreadcrumbList structured data');
+  if (home && !types.includes('Organization')) err(f, 'home page has no Organization structured data');
+
   // Internal links and assets
   const live = html.replace(/<!--[\s\S]*?-->/g, ' ');   // commented-out markup is not a link
   const hrefs = [...live.matchAll(/(?:href|src|poster|data-src)="(\/[^"]*)"/g)].map((m) => m[1]);
@@ -66,7 +80,7 @@ for (const file of all) {
     if (!/^\/(assets\/(shoot|products|logos)\/|api\/fan-image)/.test(src)) err(f, `image outside the shoot set, packshots and retailer logos: ${src}`);
   }
   for (const m of live.matchAll(/\/assets\/img\/([\w.-]+)/g)) {
-    if (!['favicon.svg', 'og.jpg'].includes(m[1])) err(f, `reference to a removed image: /assets/img/${m[1]}`);
+    if (!['favicon.svg', 'og.jpg', 'logo-512.png', 'apple-touch-icon.png'].includes(m[1])) err(f, `reference to a removed image: /assets/img/${m[1]}`);
   }
   for (const m of live.matchAll(/\/assets\/shoot\/([\w-]+)-(640|1280)\.webp/g)) {
     if (!fs.existsSync(path.join(ROOT, 'assets', 'shoot', `${m[1]}-${m[2]}.webp`))) err(f, `missing shoot frame ${m[1]}-${m[2]}`);

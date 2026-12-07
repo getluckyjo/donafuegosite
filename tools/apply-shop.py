@@ -93,16 +93,38 @@ def mini(slug):
         out += '<span class="buy-mini off">Not on Sixty60 yet</span>'
     return out + '</span>'
 
-def offers(slug):
+# Delivery and returns, as docs/SHOPIFY-POLICIES.md and /legal/terms state them
+SHIPPING = {'@type': 'OfferShippingDetails',
+            'shippingRate': {'@type': 'MonetaryAmount', 'value': '100', 'currency': 'ZAR'},
+            'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'ZA'},
+            'deliveryTime': {'@type': 'ShippingDeliveryTime',
+                             'handlingTime': {'@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 1, 'unitCode': 'DAY'},
+                             'transitTime': {'@type': 'QuantitativeValue', 'minValue': 2, 'maxValue': 4, 'unitCode': 'DAY'}}}
+FREE_SHIPPING = dict(SHIPPING, shippingRate={'@type': 'MonetaryAmount', 'value': '0', 'currency': 'ZAR'},
+                     eligibleTransactionVolume={'@type': 'PriceSpecification', 'minPrice': '900', 'priceCurrency': 'ZAR'})
+RETURNS = {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'ZA',
+           'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
+           'merchantReturnDays': 7, 'returnMethod': 'https://schema.org/ReturnByMail',
+           'returnFees': 'https://schema.org/ReturnShippingFees'}
+
+def offers(slug, page_url):
+    """Our offer first (on the product's own page, with delivery and returns), then Sixty60's."""
     out = []
     item = DIRECT['items'].get(slug)
     if item:
-        out.append({'@type': 'Offer', 'name': item[0], 'price': item[1].lstrip('R'), 'priceCurrency': 'ZAR',
-                    'url': raw_direct_url(slug), 'availability': 'https://schema.org/InStock',
-                    'seller': {'@type': 'Organization', 'name': SELLER}})
+        out.append({'@type': 'Offer', 'name': item[0], 'sku': str(item[2]), 'price': item[1].lstrip('R'),
+                    'priceCurrency': 'ZAR', 'url': page_url, 'availability': 'https://schema.org/InStock',
+                    'itemCondition': 'https://schema.org/NewCondition',
+                    'seller': {'@type': 'Organization', 'name': SELLER, 'url': 'https://donafuego.co.za/'},
+                    'shippingDetails': [SHIPPING, FREE_SHIPPING], 'hasMerchantReturnPolicy': RETURNS})
     out += [{'@type': 'Offer', 'name': p, 'price': r.lstrip('R'), 'priceCurrency': 'ZAR', 'url': u,
-             'seller': {'@type': 'Organization', 'name': 'Checkers Sixty60'}} for p, r, u in SHOP['cans'][slug]]
+             'seller': {'@type': 'Organization', 'name': 'Checkers Sixty60'}} for p, r, u in SHOP['cans'].get(slug, [])]
     return out
+
+def page_url(p):
+    rel = os.path.relpath(p, os.path.join(ROOT, 'site')).replace(os.sep, '/')
+    rel = re.sub(r'(^|/)index\.html$', '', rel).removesuffix('.html')
+    return 'https://donafuego.co.za/' + rel
 
 def direct_href(m):
     slug = m.group(2)
@@ -128,16 +150,20 @@ for dirpath, _, files in os.walk(os.path.join(ROOT, 'site')):
         s = re.sub(r'(<a [^>]*data-shop="search"[^>]*href=")[^"]*(")', lambda m: m.group(1) + SEARCH + m.group(2), s)
         s = re.sub(r'(<a [^>]*data-shop="direct:([a-z-]+)"[^>]*href=")[^"]*(")', direct_href, s)
         s = re.sub(r'(<[a-z]+ [^>]*data-price="([a-z-]+)"[^>]*>)[^<]*(<)', price_text, s)
-        # Product structured data: keep the offers in step with the links
-        m = re.search(r'/cans/([a-z-]+)\.html$', p.replace(os.sep, '/'))
-        if m and offers(m.group(1)):
-            def ld(match):
-                data = json.loads(match.group(1))
-                if data.get('@type') != 'Product':
-                    return match.group(0)
-                data['offers'] = offers(m.group(1))
-                return '<script type="application/ld+json">\n' + json.dumps(data, indent=2, ensure_ascii=False) + '\n</script>'
-            s = re.sub(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', ld, s, flags=re.S)
+        # Product structured data: every Product whose productID is a shop.json slug gets
+        # its offers from here, so the markup always matches the buy links
+        def ld(match):
+            data = json.loads(match.group(1))
+            nodes = data.get('@graph', [data])
+            hit = False
+            for n in nodes:
+                if n.get('@type') == 'Product' and n.get('productID') in DIRECT['items']:
+                    n['offers'] = offers(n['productID'], page_url(p) + (f"#{n['productID']}" if '@graph' in data else ''))
+                    hit = True
+            if not hit:
+                return match.group(0)
+            return '<script type="application/ld+json">\n' + json.dumps(data, indent=2, ensure_ascii=False) + '\n</script>'
+        s = re.sub(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', ld, s, flags=re.S)
         if s != before:
             open(p, 'w').write(s)
             changed += 1
