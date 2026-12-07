@@ -70,8 +70,8 @@ Console domain property so the redirects can be watched.
 
 ### 3. Vercel Web Analytics
 
-Vercel dashboard, project `donafuegosite`, Analytics tab, Enable. Nothing to deploy:
-the script tag is already in every page and answers 404 until the switch is on. Custom
+On (Vercel dashboard, project `donafuegosite`, Analytics tab); the script tag in every
+page answers 200. Custom
 events (the `track()` calls) show there only on the Pro plan; page views and referrers
 show on every plan.
 
