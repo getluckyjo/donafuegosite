@@ -24,7 +24,9 @@ except the four dashboard steps at the end.
 - Home: `Organization` (name, legal name, logo, address, email, Instagram, founder, return
   policy) and `WebSite`.
 - Can pages: `Product` with size and alcohol, our offer (price, SKU, delivery R100 or free from
-  R900, 2 to 4 days, 7-day returns) and the Sixty60 offers. `BreadcrumbList`.
+  R900, 2 to 4 days, 7-day returns, return postage on the customer). Sixty60 is on the page
+  but not in the markup: Google reads every offer as a merchant listing and wants delivery
+  and returns we cannot state for Checkers. `BreadcrumbList`.
 - `/tequila`: a `Product` for each bottle, same offer shape.
 - `/cans`: `ItemList` of the four cans. Every other page: `BreadcrumbList`. `/contact`: `ContactPage`.
 

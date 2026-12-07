@@ -105,10 +105,10 @@ FREE_SHIPPING = dict(SHIPPING, shippingRate={'@type': 'MonetaryAmount', 'value':
 RETURNS = {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'ZA',
            'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
            'merchantReturnDays': 7, 'returnMethod': 'https://schema.org/ReturnByMail',
-           'returnFees': 'https://schema.org/ReturnShippingFees'}
+           'returnFees': 'https://schema.org/ReturnFeesCustomerResponsibility'}
 
 def offers(slug, page_url):
-    """Our offer first (on the product's own page, with delivery and returns), then Sixty60's."""
+    """Our offer, on the product's own page, with delivery and returns."""
     out = []
     item = DIRECT['items'].get(slug)
     if item:
@@ -117,8 +117,11 @@ def offers(slug, page_url):
                     'itemCondition': 'https://schema.org/NewCondition',
                     'seller': {'@type': 'Organization', 'name': SELLER, 'url': 'https://donafuego.co.za/'},
                     'shippingDetails': [SHIPPING, FREE_SHIPPING], 'hasMerchantReturnPolicy': RETURNS})
-    out += [{'@type': 'Offer', 'name': p, 'price': r.lstrip('R'), 'priceCurrency': 'ZAR', 'url': u,
-             'seller': {'@type': 'Organization', 'name': 'Checkers Sixty60'}} for p, r, u in SHOP['cans'].get(slug, [])]
+    # Sixty60's offers stay on the page but out of the markup: Google reads every Offer as a
+    # merchant listing and wants delivery, returns and stock we cannot state for Checkers
+    if not out:
+        out += [{'@type': 'Offer', 'name': p, 'price': r.lstrip('R'), 'priceCurrency': 'ZAR', 'url': u,
+                 'seller': {'@type': 'Organization', 'name': 'Checkers Sixty60'}} for p, r, u in SHOP['cans'].get(slug, [])]
     return out
 
 def page_url(p):
